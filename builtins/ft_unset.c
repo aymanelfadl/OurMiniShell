@@ -33,9 +33,9 @@ char	**list_to_char_array(t_list *list)
 	return (array);
 }
 
-size_t	get_key_len(char *str)
+int	get_key_len(char *str)
 {
-	size_t	i;
+	int	i;
 
 	i = 0;
 	while (str[i])
@@ -44,20 +44,19 @@ size_t	get_key_len(char *str)
 			return (i);
 		i++;
 	}
-	return (i);
+	return (-1);
 }
 
 int	is_unset_target(char *str, char **args)
 {
 	int		i;
-	size_t	len;
+	int	len;
 
 	i = 1;
 	while (args[i])
 	{
 		len = get_key_len(str);
-		if (ft_strncmp(str, args[i], len) == 0 && str[len] == '='
-			&& !ft_strchr(args[i], '='))
+		if (len == -1 || ft_strncmp(str, args[i], len) == 0)
 			return (1);
 		i++;
 	}

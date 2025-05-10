@@ -50,6 +50,7 @@ static int	handle_builtin(t_tree *node)
 static int	run_external_cmd(t_tree *node)
 {
 	pid_t	pid;
+	int		exit_code;
 
 	if (!node->path)
 		return (handle_no_path(node));
@@ -62,7 +63,12 @@ static int	run_external_cmd(t_tree *node)
 		exec_child(node);
 	signal(SIGINT, SIG_IGN);
 	signal(SIGQUIT, SIG_IGN);
-	return (wait_for_child(pid));
+	exit_code = wait_for_child(pid);
+	if (exit_code == 130)
+		ft_putchar_fd('\n', STDERR_FILENO);
+	else if (exit_code == 131)
+		ft_putstr_fd("Quit (core dumped)\n", STDERR_FILENO);
+	return (exit_code);
 }
 
 int	fork_and_exec(t_tree *node)

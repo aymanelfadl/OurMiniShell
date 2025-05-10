@@ -67,7 +67,7 @@ static void	handle_parent_process(int *pipe_fds, int *read_fd, pid_t child_pid)
 	if (WIFSIGNALED(status))
 	{
 		close(*read_fd);
-		*get_exit_status() = 130;
+		*get_exit_status() = status + 128;
 		*read_fd = -1;
 	}
 }

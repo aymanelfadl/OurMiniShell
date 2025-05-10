@@ -71,11 +71,14 @@ int	ft_cd(t_tree *node, t_list *envp)
 		pwd = getcwd(NULL, 0);
 		if (!pwd)
 		{
+			free(old_pwd);
 			ft_putstr_fd("minishell : cd : cannot access parent dir \n", 2);
 			return (1);
 		}
 		update_pwds(old_pwd, pwd, envp);
 		return (0);
 	}
+	else
+		free(old_pwd);
 	return (cd_error(node->args[1]));
 }

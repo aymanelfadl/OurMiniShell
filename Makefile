@@ -1,6 +1,5 @@
 CC = cc
-CFLAGS = -Wall -Wextra -Werror  -Iincludes -Ilibft
-# -fsanitize=address,undefined 
+CFLAGS = -Wall -Wextra -Werror  -Iincludes -Ilibft -fsanitize=address,undefined -g3
 NAME = minishell
 HEADER = includes/minishell.h 
 

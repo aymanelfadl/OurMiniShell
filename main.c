@@ -42,7 +42,7 @@ static char	**handle_hisotry(char *input)
 	return (cmds);
 }
 
-static void	minishell_loop(t_list *env_list)
+static void	minishell_loop(void)
 {
 	char	*input;
 
@@ -64,7 +64,7 @@ static void	minishell_loop(t_list *env_list)
 			continue ;
 		}
 		save_std_fds(&saved_stdin, &saved_stdout);
-		execute_commands(handle_hisotry(input), env_list);
+		execute_commands(handle_hisotry(input), initialize_env_list(NULL));
 		restore_std_fds(saved_stdin, saved_stdout);
 	}
 }
@@ -75,6 +75,8 @@ int	main(int ac, char **av, char **envp)
 
 	(void)ac;
 	(void)av;
+	signal(SIGINT, SIG_IGN);
+	signal(SIGQUIT, SIG_IGN);
 	if (!*envp)
 	{
 		env_list = initialize_env_list(
@@ -87,6 +89,6 @@ int	main(int ac, char **av, char **envp)
 		increment_shlvl(env_list);
 		get_envp(list_to_char_array(env_list));
 	}
-	minishell_loop(env_list);
+	minishell_loop();
 	return (0);
 }

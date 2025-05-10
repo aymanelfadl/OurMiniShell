@@ -44,13 +44,17 @@ int	export_operator(char *explited_sport)
 
 char	*write_envp_content(char *content, int *equal_found)
 {
+	int	writed_once;
+
+	writed_once = 0;
 	while (*content)
 	{
 		ft_putchar_fd(*content, 1);
-		if (*content == '=')
+		if (*content == '=' && writed_once == 0)
 		{
 			ft_putchar_fd('\x22', 1);
 			*equal_found = 1;
+			writed_once = 1;
 		}
 		content++;
 	}

@@ -52,8 +52,8 @@ static void	ft_echo_write(char **to_write, int n_option)
 
 void	ft_echo(t_tree *node)
 {
-	int		n_option;
-	int		i;
+	int	n_option;
+	int	i;
 
 	i = 2;
 	if (node->args && node->args[1] && is_n_option(node->args[1]))

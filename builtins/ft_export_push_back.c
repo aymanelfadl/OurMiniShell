@@ -19,17 +19,17 @@ char	*switch_case_export(char *eec, char *se, int switch_case)
 	if (switch_case == 1)
 	{
 		new_content = ft_substr(eec, 0, ft_strchr(eec, '=') + 1 - eec);
-		new_content = ft_strjoin(eec, ft_strchr(se, '=') + 1);
+		new_content = ft_strjoin(new_content, ft_strchr(se, '=') + 1);
 	}
 	else if (switch_case == 2)
 	{
 		new_content = ft_strjoin(eec, "=");
-		new_content = ft_strjoin(eec, ft_strchr(se, '=') + 1);
+		new_content = ft_strjoin(new_content, ft_strchr(se, '=') + 1);
 	}
 	else
 	{
 		new_content = ft_substr(eec, 0, ft_strlen(eec));
-		new_content = ft_strjoin(eec, ft_strchr(se, '=') + 1);
+		new_content = ft_strjoin(new_content, ft_strchr(se, '=') + 1);
 	}
 	return (new_content);
 }

@@ -46,7 +46,7 @@ static void	minishell_loop(void)
 {
 	char	*input;
 
-	int (saved_stdin), (saved_stdout);
+	int(saved_stdin), (saved_stdout);
 	while (1)
 	{
 		handle_signales();
@@ -79,9 +79,7 @@ int	main(int ac, char **av, char **envp)
 	signal(SIGQUIT, SIG_IGN);
 	if (!*envp)
 	{
-		env_list = initialize_env_list(
-				get_envp(list_to_char_array
-					(create_minimal_env())));
+		env_list = initialize_env_list(get_envp(list_to_char_array(create_minimal_env())));
 	}
 	else
 	{

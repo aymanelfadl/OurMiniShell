@@ -37,7 +37,6 @@ t_tree	*ilyas_parsing(char *phrase, t_list *envp)
 
 	if (*phrase == 0)
 		return (NULL);
-	add_history(phrase);
 	phrase = parse_env(phrase, envp);
 	if (phrase_check(phrase) == 0)
 		return (NULL);

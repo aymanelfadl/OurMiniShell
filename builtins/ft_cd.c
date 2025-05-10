@@ -77,5 +77,6 @@ int	ft_cd(t_tree *node, t_list *envp)
 		update_pwds(old_pwd, pwd, envp);
 		return (0);
 	}
+	free(old_pwd);
 	return (cd_error(node->args[1]));
 }

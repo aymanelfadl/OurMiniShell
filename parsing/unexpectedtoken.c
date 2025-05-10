@@ -20,6 +20,8 @@ static int	there_is_only_op_and__checklast_op(char *command)
 	while (find_next_ops(head_command) != -1)
 	{
 		head_command += find_next_ops(head_command);
+		if (get_data_type(head_command) == UNEXPECTED_TOKEN)
+			return (0);
 		head_command = skip_ops(head_command);
 	}
 	if (*head_command == 0)
